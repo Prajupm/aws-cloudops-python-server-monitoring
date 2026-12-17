@@ -1,0 +1,15 @@
+[Unit]
+Description=CloudOps Python Server Monitoring Application
+After=network.target
+
+[Service]
+User=ec2-user
+Group=ec2-user
+WorkingDirectory=/opt/cloudops-monitor
+Environment="PATH=/opt/cloudops-monitor/venv/bin"
+ExecStart=/opt/cloudops-monitor/venv/bin/python /opt/cloudops-monitor/app.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
